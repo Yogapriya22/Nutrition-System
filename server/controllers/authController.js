@@ -108,7 +108,11 @@ export const updateProfile = async (req, res) => {
     }
 
     const updatedUser = await user.save();
-    res.json(updatedUser);
+
+    const userResponse = updatedUser.toObject();
+    delete userResponse.password;
+
+    res.json(userResponse);
   } catch (error) {
     res.status(500).json({ message: "Server error updating profile", error: error.message });
   }
