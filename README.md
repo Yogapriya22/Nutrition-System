@@ -138,19 +138,25 @@ Suggested screenshots:
 Example:
 
 ```markdown
-## Screenshots
+## 6. Screenshots and Demonstration
 
-### Home Page
-![Home Page](screenshots/home.png)
+### Landing Page
+![Landing Page](screenshots/01-landing.png)
+
+### Registration Page
+![Registration](screenshots/02-register.png)
+
+### Login Page
+![Login](screenshots/03-login.png)
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/04-dashboard.png)
 
-### Nutrition Tracking
-![Nutrition Tracking](screenshots/nutrition-tracking.png)
+### Meal Logging
+![Meal Logging](screenshots/05-meal-log.png)
 
-### Meal Tracking
-![Meal Tracking](screenshots/meal-tracking.png)
+### User Profile
+![User Profile](screenshots/06-profile.png)
 ```
 
 A short screen-recorded demonstration can also be added to the repository.
