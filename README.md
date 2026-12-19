@@ -1,114 +1,192 @@
-# NutriAssist — Nutrition Assistant App (MERN Stack)
+# NutriAssist – Nutrition Assistant App
 
-A personalized nutrition guidance app: meal logging, dietary tracking,
-personalized calorie/macro targets, recipes + grocery lists, and
-educational resources — built with MongoDB, Express, React, and Node.
+NutriAssist is a personalized nutrition assistance application developed using the MERN stack. It helps users manage their dietary habits, track meals, monitor nutritional intake, and receive personalized calorie and macronutrient recommendations.
 
-> This app supports healthier everyday choices. It does not replace
-> professional medical or dietary advice.
+The application aims to make everyday nutrition management easier through meal tracking, personalized targets, recipes, grocery lists, and educational resources.
 
-## Tech stack
+## 1. Features and Functionality
 
-- **Frontend:** React (Vite) + Tailwind CSS + React Router + Axios + Recharts
-- **Backend:** Node.js + Express
-- **Database:** MongoDB (via Mongoose)
-- **Auth:** JWT + bcrypt password hashing
+- **User Authentication:** Secure user registration and login.
+- **Personalized Nutrition:** Calculate daily calorie and macronutrient targets based on user profile information.
+- **Meal Tracking:** Record and monitor daily food consumption.
+- **Dietary Tracking:** Track nutritional intake and eating habits.
+- **Recipe Suggestions:** Explore food and healthy recipe options.
+- **Grocery Lists:** Organize grocery requirements.
+- **Nutrition Education:** Access educational resources about healthy eating.
+- **User Profile:** Maintain personal information and nutrition-related details.
 
-## Folder structure
+## 2. Technologies Used
 
-```
-nutrition-assistant/
-├── client/          # React frontend (Vite)
-│   └── src/
-│       ├── pages/       # Landing, Login, Register, Dashboard,
-│       │                # MealLogPage, ProfileSettings, Recommendations,
-│       │                # Recipes, Resources
-│       ├── components/  # Navbar, ProtectedRoute
-│       ├── context/      # AuthContext (global login state)
-│       └── utils/        # api.js (axios instance)
-└── server/          # Express backend
-    ├── config/       # db.js (MongoDB connection)
-    ├── models/       # User, Food, MealLog, Recipe
-    ├── controllers/  # authController, foodController, mealLogController, recipeController
-    ├── routes/       # authRoutes, foodRoutes, mealLogRoutes, recipeRoutes
-    ├── middleware/   # authMiddleware (JWT protect)
-    ├── utils/        # nutritionCalc.js (BMR/TDEE/macro math)
-    └── seed/         # seedFoods.js, seedRecipes.js
-```
+### Frontend
+- React.js
+- HTML5
+- CSS3
+- JavaScript
+- Vite
 
-## Setup
+### Backend
+- Node.js
+- Express.js
+- REST APIs
 
-### 1. Backend
+### Database
+- MongoDB
+- Mongoose
+
+### Development Tools
+- Visual Studio Code
+- Git and GitHub
+- Code0 (AI-assisted development)
+
+## 3. Application Architecture
+
+NutriAssist follows a three-tier MERN stack architecture.
+
+1. **Presentation Layer:** React.js provides the user interface and handles user interactions.
+2. **Application Layer:** Node.js and Express.js handle authentication, business logic, and API requests.
+3. **Database Layer:** MongoDB stores user profiles and application data.
+
+### Application Workflow
+
+User → React Frontend → Express/Node.js Backend → MongoDB Database
+
+The backend processes requests and returns responses to the frontend through REST APIs.
+
+## 4. Setup and Installation
+
+### Prerequisites
+- Node.js and npm
+- MongoDB database
+- Git
+
+### Step 1: Clone the Repository
 
 ```bash
-cd server
-npm install
-cp .env.example .env    # then fill in MONGO_URI and JWT_SECRET
-npm run seed             # loads the starter food database
-npm run seed:recipes     # loads the starter recipe database
-npm run dev               # starts on http://localhost:5000
+git clone https://github.com/Yogapriya22/Nutrition-System.git
+cd Nutrition-System
 ```
 
-You'll need a MongoDB connection. Easiest free option: create a cluster on
-[MongoDB Atlas](https://www.mongodb.com/atlas) and paste its connection
-string into `MONGO_URI`. (Or run MongoDB locally if you have it installed.)
-
-### 2. Frontend
+### Step 2: Install Frontend Dependencies
 
 ```bash
 cd client
 npm install
-cp .env.example .env    # defaults to http://localhost:5000/api, adjust if needed
-npm run dev               # starts on http://localhost:5173
 ```
 
-Open `http://localhost:5173` — register an account, then:
-1. Go to **Profile** and fill in age, gender, height, weight, activity level and goal.
-2. Go to **Targets** (Recommendations) to calculate your BMR/TDEE and save your
-   daily calorie & macro goals.
-3. Log meals from **Meal Log** — your **Dashboard** will show today's progress
-   against your targets plus a 7-day calorie chart.
-4. Browse **Recipes**, select a few, and generate a combined grocery list.
-5. Check **Resources** for articles and a nutrition professional directory.
+### Step 3: Install Backend Dependencies
 
-## Feature roadmap (built in phases)
+Open another terminal:
 
-| Phase | Feature | Status |
-|---|---|---|
-| 0 | Project setup (folder structure, boilerplate) | ✅ Done |
-| 1 | Auth (register/login/JWT) + health profile | ✅ Done |
-| 2 | Food database + meal logging (CRUD) | ✅ Done |
-| 3 | Calorie/nutrient tracking dashboard with charts | ✅ Done |
-| 4 | Personalized recommendations (BMR/TDEE calculator, calorie/macro targets) | ✅ Done |
-| 5 | Recipe suggestions + auto-generated grocery list | ✅ Done |
-| 6 | Educational resources + nutrition professional directory | ✅ Done |
-| 7 | Polish, responsive QA, deployment (Render/Vercel + Atlas) | ⏳ Next |
+```bash
+cd server
+npm install
+```
 
-## What's implemented right now
+### Step 4: Configure Environment Variables
 
-- **Auth & profile:** register/login with JWT + bcrypt, a dedicated
-  `/profile` page for the health profile (age, gender, height, weight,
-  activity level, goal, dietary restrictions).
-- **Meal logging:** search a seeded food database, log meals per date/meal
-  type, see running totals, delete entries.
-- **Dashboard:** today's calories/protein/carbs/fat vs. your saved targets
-  (progress bars), a 7-day calorie bar chart with a goal reference line,
-  and quick links to the rest of the app. Prompts you to complete your
-  profile / calculate targets if either is missing.
-- **Recommendations:** BMR (Mifflin-St Jeor) + TDEE calculator with a live
-  client-side preview, goal-adjusted daily calorie target, and a macro
-  breakdown pie chart. "Save as my daily targets" persists the numbers to
-  your profile (the backend also recalculates targets automatically
-  whenever you edit your profile).
-- **Recipes:** browse seeded recipes filterable by meal type, personalized
-  by your goal; select multiple recipes (with adjustable servings) and
-  generate a combined, de-duplicated grocery list.
-- **Resources:** educational articles (filterable by topic) and a
-  searchable nutrition-professional directory.
-- Responsive navbar with a mobile menu; consistent design system across
-  all pages.
+Create a `.env` file inside the `server` directory and configure the required variables.
 
-## Next step
+Use the following as an example and match the variable names to your backend configuration:
 
-Phase 7: production polish — loading/error states pass, mobile QA across
-all new pages, and deployment (Render/Vercel for the app + MongoDB Atlas).
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
+
+Create a `.env` file inside the `client` directory:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Never upload actual passwords, database credentials, or secret keys to GitHub.
+
+## 5. Running the Application
+
+### Start the Backend
+
+```bash
+cd server
+npm run dev
+```
+
+### Start the Frontend
+
+In another terminal:
+
+```bash
+cd client
+npm run dev
+```
+
+Open the local URL displayed by Vite in your browser.
+
+## 6. Screenshots and Demonstration
+
+Add application screenshots to a folder named `screenshots/`.
+
+Suggested screenshots:
+
+- Home page / Landing page
+- User registration and login
+- User dashboard
+- Nutrition tracking page
+- Meal logging page
+- Recipe and grocery list page
+
+Example:
+
+```markdown
+## Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Nutrition Tracking
+![Nutrition Tracking](screenshots/nutrition-tracking.png)
+
+### Meal Tracking
+![Meal Tracking](screenshots/meal-tracking.png)
+```
+
+A short screen-recorded demonstration can also be added to the repository.
+
+## 7. AI Development Experience – Code0
+
+Code0 was used as an AI-assisted development tool during the development of NutriAssist.
+
+It helped improve the development workflow by providing coding assistance, explaining technical concepts, identifying potential issues, and supporting implementation.
+
+The AI-assisted development experience helped improve productivity, understand unfamiliar code, and make the development process more efficient.
+
+### Specific Tasks Performed Using Code0
+
+1. **Frontend Development:** Used AI assistance to develop and improve React components and user interface elements.
+2. **Backend Development:** Used AI assistance when implementing and understanding Express.js routes and backend functionality.
+3. **Debugging and Error Resolution:** Used Code0 to analyze errors, understand their causes, and identify possible solutions.
+4. **Database Integration:** Used AI assistance to understand MongoDB and Mongoose models and database operations.
+5. **Code Explanation and Documentation:** Used Code0 to understand existing code, improve code readability, and prepare project documentation.
+
+## 8. Future Enhancements
+
+- AI-powered personalized meal recommendations.
+- More detailed nutritional analysis.
+- Improved progress tracking and visualization.
+- Integration with external nutrition databases.
+
+## 9. Disclaimer
+
+NutriAssist provides general nutrition information and educational guidance. It is not a substitute for professional medical or dietary advice.
+
+## 10. Author
+
+**Yogapriya Vemula**
+
+GitHub: [Yogapriya22](https://github.com/Yogapriya22)
+
+**Project:** NutriAssist – Nutrition Assistant App  
+**Technology:** MERN Stack
